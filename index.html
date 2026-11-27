@@ -34,7 +34,7 @@ svg{flex:none}
 .nav .pill{display:none}
 
 /* buttons */
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;border-radius:999px;padding:18px 30px;font-weight:700;font-size:17px;transition:transform .12s,opacity .15s}
+.btn{text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:10px;border-radius:999px;padding:18px 30px;font-weight:700;font-size:17px;transition:transform .12s,opacity .15s}
 .btn:active{transform:scale(.98)}
 .btn-blue{background:var(--blue);color:#fff}
 .btn-ink{background:var(--ink);color:#fff}
@@ -98,6 +98,9 @@ details p{margin:12px 0 0;color:#3d362f}
 .opt.on{border-color:var(--blue);background:var(--soft)}
 .opt.on .rd{border-color:var(--blue);background:var(--blue)}
 .opt.on .rd::after{content:"";width:8px;height:8px;border-radius:50%;background:#fff}
+.opt .rd.sq{width:28px;height:28px;border-radius:9px;color:transparent}
+.opt.on .rd.sq{color:#fff}
+.opt.on .rd.sq::after{display:none}
 .psiu{display:flex;gap:14px;align-items:center;background:var(--cream);border-radius:22px;padding:14px 16px;margin-bottom:18px}
 .psiu .ico{background:var(--yel);width:52px;height:52px}
 .tlink{display:flex;align-items:center;gap:12px;color:var(--blue);font-weight:700;margin-bottom:26px;text-align:left}
@@ -162,7 +165,7 @@ details p{margin:12px 0 0;color:#3d362f}
 .ex small{display:block;color:var(--mut);font-weight:800;letter-spacing:.1em;text-transform:uppercase;font-size:12px;margin-bottom:12px}
 .ex .row{display:flex;align-items:center;justify-content:space-between;text-align:center;gap:6px}
 .ex .row div{font-size:13px;color:var(--mut);font-weight:600}
-.ex .row b{display:block;font-family:'Outfit';font-size:26px;letter-spacing:-.03em}
+.ex .row b{white-space:nowrap;display:block;font-family:'Outfit';font-size:26px;letter-spacing:-.03em}
 .res .body{font-size:18px;color:#2c2620;margin:0 0 18px}
 .res .peg{margin-bottom:18px}
 .res .actions{display:grid;gap:6px;margin-top:26px;text-align:center}
@@ -180,7 +183,28 @@ details p{margin:12px 0 0;color:#3d362f}
   .acts .btn-soft{flex:none}
   .quiz{padding-bottom:60px}
 }
-@media(max-width:899px){.hcard{min-height:340px}}
+/* abertura no celular (tela 01) */
+.hero-m{display:none}
+@media(max-width:899px){
+  .top{padding:18px 20px}
+  .brand{font-size:17px;gap:8px;white-space:nowrap}
+  .brand svg{width:28px;height:28px}
+  .handle{font-size:14px}
+  .hero{display:none}
+  .hero-m{display:block;padding:4px 20px 36px;max-width:560px;margin:0 auto}
+  .mcard{position:relative;overflow:hidden;background:var(--ink);border-radius:28px;padding:26px 22px 28px;color:#fff;box-shadow:0 20px 40px -26px rgba(23,19,15,.5)}
+  .mcard .sun{position:absolute;top:-62px;right:-62px}
+  .mcard .tag{position:relative}
+  .mcard h1{position:relative;color:#fff;font-size:clamp(44px,12vw,58px);margin:120px 0 14px;max-width:85%}
+  .mcard .msub{position:relative;color:var(--yel);font-weight:700;font-size:19px;line-height:1.35;margin:0}
+  .hero-m p.lead{font-size:17px;color:#3d362f;margin:20px 0 20px}
+  .chips{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:28px}
+  .chip{background:#fff;border-radius:22px;padding:14px 8px 16px;text-align:center;font-weight:700;font-size:14px;line-height:1.25;box-shadow:0 1px 0 var(--line),0 8px 24px -16px rgba(23,19,15,.18)}
+  .chip .ico{margin:0 auto 10px}
+  .hero-m .btn{width:100%}
+  .hero-m .fine{text-align:center;margin:16px auto 0}
+  .ex .row b{font-size:22px}
+}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
@@ -233,8 +257,9 @@ const CONFIG = {
 const C = CONFIG.CORTES;
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const brl = n => 'R$ ' + n.toLocaleString('pt-BR');
-const mil = n => n >= 1000 && n % 1000 === 0 ? 'R$ ' + (n / 1000).toLocaleString('pt-BR') + ' mil' : brl(n);
+//   = espaço que não quebra linha (evita "R$" sozinho no fim da linha)
+const brl = n => 'R$ ' + n.toLocaleString('pt-BR');
+const mil = n => n >= 1000 && n % 1000 === 0 ? 'R$ ' + (n / 1000).toLocaleString('pt-BR') + ' mil' : brl(n);
 const ICONS = {
   bars:'<path d="M6 20v-6M12 20V8M18 20v-9"/><path d="M3 20h18"/>',
   cart:'<circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/><path d="M2 3h3l2.5 12h11L21 7H6"/>',
@@ -267,7 +292,7 @@ const opt = (v, label, sub, icon, tone) => ({ v, label, sub, icon, tone });
 const SIMNAO = (a, b) => [opt('sim', 'Sim', a, 'check', 'b'), opt('nao', 'Não', b, 'x', 'y')];
 
 /* =====================================================================
-   PERGUNTAS  (n = número mostrado em "n de 10")
+   PERGUNTAS  (n = número mostrado em "n de TOTAL")
    ===================================================================== */
 const STEPS = [
   { id:'bolsa', n:1, title:'Em 2026, você <mark>comprou ou vendeu</mark> alguma coisa na bolsa?', hint:'ações, FIIs, ETFs, BDRs, opções, futuro',
@@ -318,16 +343,23 @@ const STEPS = [
     opts:[opt('sim','Sim','','sprout','g'), opt('nao','Não','','x','y'), opt('nao_sei','Não sei','','help','n')],
     tr:{ link:'o que é receita bruta', t:'Receita bruta rural', p:'É tudo que entrou com a atividade, antes de descontar despesa. Passou do limite, obriga. Também obriga quem quer compensar prejuízo de anos anteriores.' } },
 
-  { id:'imovel180', n:8, title:'Vendeu <mark>imóvel residencial</mark> e comprou outro em até 180 dias pra não pagar imposto?', opts:SIMNAO('',''),
-    tr:{ link:'a regra dos 180 dias', t:'Regra dos 180 dias', p:'Quem vende um imóvel residencial e compra outro em até 180 dias pode ficar isento do imposto sobre o ganho. Só que, pra isso, a venda precisa estar na declaração.' } },
-
-  { id:'mudou', n:9, title:'Passou a <mark>morar no Brasil</mark> em 2026 e estava aqui em 31/12?', hint:'vale pra brasileiro que voltou', opts:SIMNAO('',''),
-    tr:{ link:'quem entra nessa', t:'Vim morar no Brasil', p:'Vale pra estrangeiro que mudou pra cá e pra brasileiro que voltou. Virou residente em 2026 e estava no Brasil em 31/12? Entra na conta.' } },
-
-  { id:'offshore', n:10, title:'Tem <mark>empresa no exterior</mark> ou trust?', opts:SIMNAO('',''),
-    tr:{ link:'o que é trust', t:'Empresa no exterior ou trust', p:'Sócio ou dono de empresa fora do Brasil, ou titular de um trust, entra na lista de quem declara.' } }
+  // Última tela (tela 04): as três últimas regras numa pergunta de marcar várias.
+  { id:'ultimas', n:8, multi:true, title:'rolou alguma <mark>dessas</mark> em 2026?', hint:'Pode marcar mais de uma',
+    opts:[opt('imovel180','Vendi imóvel residencial e comprei outro em até 180 dias','pra não pagar imposto sobre o ganho','house','o'),
+          opt('mudou','Vim morar no Brasil','e estava aqui em 31/12 (vale pra brasileiro que voltou)','plane','b'),
+          opt('offshore','Tenho empresa no exterior ou trust','','building','g'),
+          opt('nenhuma','Nenhuma dessas','','x','n')],
+    tr:{ link:'o que entra nessa lista', t:'Casos especiais', p:'<b>Regra dos 180 dias</b>: quem vende um imóvel residencial e compra outro em até 180 dias pode ficar isento do imposto sobre o ganho, mas a venda precisa estar na declaração. <b>Vim morar no Brasil</b>: virou residente em 2026 e estava aqui em 31/12. <b>Empresa no exterior ou trust</b>: sócio, dono ou titular fora do Brasil.' } }
 ];
-const LAST_STEP_ID = 'offshore';
+const LAST_STEP_ID = 'ultimas';
+const TOTAL = Math.max(...STEPS.map(s => s.n));
+const MULTI_IDS = ['imovel180', 'mudou', 'offshore'];
+/* transforma a resposta da última tela (lista) em sim/não por regra, como no banco */
+function flatAns(ans) {
+  const f = { ...ans }; delete f.ultimas;
+  if (Array.isArray(ans.ultimas)) MULTI_IDS.forEach(k => { f[k] = ans.ultimas.includes(k) ? 'sim' : 'nao'; });
+  return f;
+}
 
 /* motivos que obrigam */
 const RULES = [
@@ -354,8 +386,9 @@ const S = { view:'home', cur:null, hist:[], ans:{}, lead:null, result:null, savi
 const visible = () => STEPS.filter(s => !s.when || s.when(S.ans));
 const stepById = id => STEPS.find(s => s.id === id);
 
-function evaluate(ans) {
-  const reasons = RULES.filter(r => r.id in ans && (!stepById(r.id).when || stepById(r.id).when(ans)) && r.hit(ans[r.id]));
+function evaluate(raw) {
+  const ans = flatAns(raw);
+  const reasons = RULES.filter(r => { const st = stepById(r.id); return r.id in ans && (!st || !st.when || st.when(ans)) && r.hit(ans[r.id]); });
   const duvidas = Object.keys(ans).filter(k => ans[k] === 'nao_sei' && (!stepById(k).when || stepById(k).when(ans)));
   const mexeu = ans.bolsa === 'sim';
   const perdeu = mexeu && ans.prejuizo === 'sim';
@@ -401,6 +434,13 @@ function homeHTML() {
     ['Já declarei todo ano. Preciso refazer?','Refaz, sim. As regras e os seus números mudam de um ano pro outro, e o teste leva poucos minutos.']
   ].map(f => `<details><summary>${f[0]}</summary><p>${f[1]}</p></details>`).join('');
   return `
+  <section class="hero-m">
+    <div class="mcard"><div class="sun">${logo(220)}</div><span class="tag">IR 2027 · seu 2026</span><h1>Preciso declarar o IR?</h1><p class="msub">Descobre se o Leão vai tá te esperando em 2027</p></div>
+    <p class="lead">Menino, todo ano é a mesma dúvida. Responde umas perguntinhas sobre o seu 2026 que eu te falo se você é obrigado a declarar. Sem juridiquês, prometo.</p>
+    <div class="chips">${[['cash','t-y','o que você ganhou'],['bars','t-b','o que fez na bolsa'],['house','t-o','o que você tem']].map(c => `<div class="chip"><div class="ico ${c[1]}">${ic(c[0])}</div>${c[2]}</div>`).join('')}</div>
+    <button class="btn btn-blue" data-a="start">Bora descobrir ${ic('arrow',20)}</button>
+    <p class="fine">Não sou contadora. É uma orientação com as regras que a Receita usou em 2026. Quando sair a de 2027, eu atualizo aqui.</p>
+  </section>
   <section class="hero">
     <div>
       <span class="tag">IR 2027 · seu 2026</span>
@@ -430,17 +470,19 @@ function qHTML() {
   const pos = Math.max(0, vis.findIndex(s => s.id === st.id));
   const pct = Math.round(((pos + 1) / (vis.length + 1)) * 100);
   const val = S.ans[st.id];
-  const opts = st.opts.map(o => `<button class="opt ${val === o.v ? 'on' : ''}" role="radio" aria-checked="${val === o.v}" data-a="pick" data-v="${o.v}">
-      <span class="ico t-${o.tone}">${ic(o.icon)}</span><span class="tx"><b>${o.label}</b>${o.sub ? `<small>${o.sub}</small>` : ''}</span><span class="rd"></span></button>`).join('');
+  const isOn = v => st.multi ? (val || []).includes(v) : val === v;
+  const opts = st.opts.map(o => `<button class="opt ${isOn(o.v) ? 'on' : ''}" role="${st.multi ? 'checkbox' : 'radio'}" aria-checked="${isOn(o.v)}" data-a="pick" data-v="${o.v}">
+      <span class="ico t-${o.tone}">${ic(o.icon)}</span><span class="tx"><b>${o.label}</b>${o.sub ? `<small>${o.sub}</small>` : ''}</span><span class="rd${st.multi ? ' sq' : ''}">${st.multi ? ic('check', 16) : ''}</span></button>`).join('');
+  const ok = st.multi ? (val || []).length > 0 : !!val;
   const lastId = st.id === LAST_STEP_ID;
-  return `<div class="quiz"><div class="prog"><div class="bar"><i style="width:${pct}%"></i></div><b>${st.n} de 10</b></div>
+  return `<div class="quiz"><div class="prog"><div class="bar"><i style="width:${pct}%"></i></div><b>${st.n} de ${TOTAL}</b></div>
     <div class="qgrid"><div>
       <h2 class="q-title">${st.id === LAST_STEP_ID ? 'Última: ' : ''}${st.title}</h2>
       ${st.hint ? `<p class="hint">${st.hint}</p>` : '<div style="height:8px"></div>'}
-      <div class="opts ${st.two ? 'two' : ''}" role="radiogroup">${opts}</div>
+      <div class="opts ${st.two ? 'two' : ''}" role="${st.multi ? 'group' : 'radiogroup'}">${opts}</div>
       ${st.psiu ? `<div class="psiu"><div class="ico">${ic('bulb')}</div><div><b>Psiu:</b> ${st.psiu}</div></div>` : ''}
       ${st.tr ? `<button class="tlink" data-a="sheet"><span class="ico">${ic('chat')}</span>Traduz aí: ${st.tr.link}?</button>` : ''}
-      <div class="dock"><div class="acts"><button class="btn btn-soft" data-a="back">Voltar</button><button class="btn btn-blue" data-a="next" ${val ? '' : 'disabled'}>${lastId ? 'Continuar' : 'Próxima'} ${ic('arrow',20)}</button></div></div>
+      <div class="dock"><div class="acts"><button class="btn btn-soft" data-a="back">Voltar</button><button class="btn btn-blue" data-a="next" ${ok ? '' : 'disabled'}>${lastId ? 'Ver resultado' : 'Próxima'} ${ic('arrow',20)}</button></div></div>
     </div><aside class="trad" aria-live="polite">${tradHTML(st, false)}</aside></div></div>`;
 }
 
@@ -480,7 +522,7 @@ function resultHTML() {
       <p class="body">Prejuízo na bolsa não some: dá pra <b>abater do lucro dos próximos anos</b> e pagar menos imposto. Só que, pra isso, ele precisa estar registrado na sua declaração.</p>
       <div class="ex"><small>Exemplo</small><div class="row"><div>2026: prejuízo<b style="color:var(--mar)">R$ 3 mil</b></div>${ic('arrow',22)}<div>2027: lucro<b style="color:var(--blue)">R$ 5 mil</b></div>${ic('arrow',22)}<div>imposto só sobre<b>R$ 2 mil</b></div></div></div>
       <div class="peg"><i>Pegadinha</i><span>Prejuízo de day trade só abate lucro de day trade. E o de FII, só lucro de FII.</span></div>
-      ${duv}<p class="body" style="margin-top:18px">${em ? 'Te mandei no e-mail o passo a passo pra declarar o prejuízo do jeito certo.' : 'Já já te mando por e-mail o passo a passo pra declarar o prejuízo do jeito certo.'}</p>${share}</div></div>`;
+      ${duv}<p class="body" style="margin-top:18px">${em ? 'Te mandei no e-mail o passo a passo pra declarar o prejuízo do jeito certo.' : 'Já já te mando por e-mail o passo a passo pra declarar o prejuízo do jeito certo.'}</p>${share.replace(' pra lembrar do prazo', '')}</div></div>`;
   }
   return `<div class="quiz"><div class="res"><div class="hero-r r-b"><span class="bd">Resultado</span><h1>Tá liberado</h1><p>Ufa! Pelo que você me contou, você não é obrigado a declarar.</p></div>
     <div class="mas"><i>Mas ó</i><div>Se teve imposto descontado do seu salário em 2026, declarar mesmo assim pode te devolver uma parte. É a famosa restituição, e vale dar uma olhada.</div></div>
@@ -528,8 +570,15 @@ document.addEventListener('click', e => {
   const b = e.target.closest('[data-a]'); if (!b) return;
   const a = b.dataset.a;
   if (a === 'start') startQuiz();
-  else if (a === 'pick') { S.ans[S.cur] = b.dataset.v; go('q'); }
-  else if (a === 'next') { if (S.ans[S.cur]) nextStep(); }
+  else if (a === 'pick') {
+    const st = stepById(S.cur), v = b.dataset.v;
+    if (st.multi) {   // "Nenhuma dessas" desmarca as outras, e vice-versa
+      const cur = (S.ans[S.cur] || []).filter(x => x !== 'nenhuma');
+      S.ans[S.cur] = v === 'nenhuma' ? ['nenhuma'] : (cur.includes(v) ? cur.filter(x => x !== v) : [...cur, v]);
+    } else S.ans[S.cur] = v;
+    go('q');
+  }
+  else if (a === 'next') { const v = S.ans[S.cur]; if (Array.isArray(v) ? v.length : v) nextStep(); }
   else if (a === 'back') prevStep();
   else if (a === 'sheet') openSheet();
   else if (a === 'closeSheet') closeSheet();
@@ -566,7 +615,7 @@ document.addEventListener('submit', async e => {
     const payload = {
       nome, email, whatsapp: whatsapp || null, aceite_emails: aceite,
       segmento: ev.segmento, obrigado: ev.obrigado, investidor: ev.investidor, mexeu_bolsa: ev.mexeu,
-      motivos: ev.reasons.map(r => r.id), duvidas: ev.duvidas, respostas: S.ans,
+      motivos: ev.reasons.map(r => r.id), duvidas: ev.duvidas, respostas: flatAns(S.ans),
       regras_versao: CONFIG.REGRAS_VERSAO, utm, origem: (document.referrer || '').slice(0, 300) || null
     };
     saveLead(payload);   // em segundo plano: o resultado não espera o banco

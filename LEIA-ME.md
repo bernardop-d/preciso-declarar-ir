@@ -4,7 +4,7 @@ Você tem 3 arquivos:
 
 | Arquivo | Pra que serve |
 |---|---|
-| `index.html` | O site inteiro (abertura, 10 perguntas, captura, 4 resultados). Não precisa instalar nada. |
+| `index.html` | O site inteiro (abertura, 8 telas de perguntas (a última de marcar várias), captura, 4 resultados). Não precisa instalar nada. |
 | `supabase_setup.sql` | Cria a tabela `leads` no banco, com segurança e as "abas" Investidores / Não investe. |
 | `LEIA-ME.md` | Este guia. |
 
@@ -47,7 +47,7 @@ Depois aponte seu domínio (ex.: `precisodeclarar.com.br`) pra lá.
    - **A**: mexeu na bolsa + vendas acima de R$ 40 mil
    - **B**: não mexeu na bolsa + rendimentos "Mais que isso"
    - **C**: mexeu na bolsa, nenhuma regra obriga, mas teve prejuízo
-   - **D**: tudo "Não"
+   - **D**: tudo "Não" (e "Nenhuma dessas" na última)
 4. Dica: o quiz ignora envios em menos de 4 segundos (anti-robô). Se testar rápido demais, o lead não é gravado.
 
 ## 5. Onde ver e exportar os leads (as "abas")
