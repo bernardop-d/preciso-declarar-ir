@@ -1,0 +1,87 @@
+# Preciso declarar o IR? | como colocar no ar com banco de leads grátis
+
+Você tem 3 arquivos:
+
+| Arquivo | Pra que serve |
+|---|---|
+| `index.html` | O site inteiro (abertura, 10 perguntas, captura, 4 resultados). Não precisa instalar nada. |
+| `supabase_setup.sql` | Cria a tabela `leads` no banco, com segurança e as "abas" Investidores / Não investe. |
+| `LEIA-ME.md` | Este guia. |
+
+## 1. Criar o banco (Supabase, grátis) · ~5 min
+
+1. Crie uma conta em **supabase.com** e clique em **New project** (guarde a senha do banco).
+2. Quando o projeto abrir, vá em **SQL Editor → New query**, cole o conteúdo de `supabase_setup.sql` e clique em **Run**.
+3. Vá em **Project Settings → API** e copie:
+   - **Project URL** (algo como `https://abcdxyz.supabase.co`)
+   - **anon public key**
+
+> A chave `anon` pode ficar no site: ela só consegue **inserir** leads. Ninguém consegue ler a lista por ela. A chave `service_role` **nunca** vai no site.
+
+## 2. Ligar o site ao banco
+
+Abra `index.html`, procure o bloco `CONFIG` no começo do `<script>` e preencha:
+
+```js
+SUPABASE_URL: 'https://abcdxyz.supabase.co',
+SUPABASE_ANON_KEY: 'eyJ...',
+```
+
+Enquanto esses campos estiverem vazios, o site funciona em **modo teste**: o quiz roda inteiro, mas os leads ficam só no navegador de quem testou.
+
+## 3. Colocar no ar (grátis)
+
+Qualquer uma dessas serve, é só enviar a pasta (ou o `index.html`):
+
+- **Netlify Drop** (`app.netlify.com/drop`): arrasta a pasta e pronto.
+- **Cloudflare Pages** ou **Vercel**: criar projeto e subir os arquivos.
+- **GitHub Pages**: subir num repositório e ativar Pages.
+
+Depois aponte seu domínio (ex.: `precisodeclarar.com.br`) pra lá.
+
+## 4. Testar de ponta a ponta
+
+1. Abra o site publicado e faça o quiz com um e-mail seu.
+2. No Supabase, **Table Editor → leads**: seu lead deve aparecer.
+3. Teste os 4 desfechos:
+   - **A**: mexeu na bolsa + vendas acima de R$ 40 mil
+   - **B**: não mexeu na bolsa + rendimentos "Mais que isso"
+   - **C**: mexeu na bolsa, nenhuma regra obriga, mas teve prejuízo
+   - **D**: tudo "Não"
+4. Dica: o quiz ignora envios em menos de 4 segundos (anti-robô). Se testar rápido demais, o lead não é gravado.
+
+## 5. Onde ver e exportar os leads (as "abas")
+
+No Supabase, em **Table Editor**, escolha:
+
+- `leads_investidores`: quem mexeu na bolsa ou tem investimento no exterior (aba "Investidores")
+- `leads_nao_investe`: o resto (aba "Não investe")
+- `leads_para_email`: quem aceitou receber e-mail e ainda não recebeu nada
+
+Cada uma tem o botão **Export → CSV**. A coluna `status` (novo / contatado / convertido / descartado) você edita direto no painel pra acompanhar a conversão.
+
+## 6. Conversão: como transformar lead em cliente (próximo passo)
+
+Esta versão **capta e segmenta**. O envio de e-mail ainda não é automático. Duas formas gratuitas de começar:
+
+- **Manual/rápido**: exporte `leads_para_email` em CSV e importe numa ferramenta de e-mail com plano grátis (Brevo, MailerLite, etc.). Crie uma sequência por segmento (A, C e D, como no seu mapa) e use a coluna `motivos` pra personalizar.
+- **Automático**: ligar o Supabase a um serviço de e-mail via Database Webhook ou Edge Function, disparando o e-mail certo quando entra um lead novo. Dá pra montar depois.
+
+Quando o e-mail estiver saindo, troque `EMAIL_AUTOMATICO: false` para `true` no `CONFIG`. Aí as telas de resultado passam a dizer "foi enviado pro seu e-mail" (enquanto for `false`, dizem "já já te mando", pra não prometer o que ainda não acontece).
+
+## 7. Atualizar os valores quando a Receita publicar as regras de 2027
+
+Tudo está em `CONFIG.CORTES` (e os textos se ajustam sozinhos):
+
+```js
+CORTES: { vendasBolsa: 40000, acoesMes: 20000, rendimentosTributaveis: 35584,
+          isentos: 200000, patrimonio: 800000, rural: 177920 }
+```
+
+Troque também `REGRAS_VERSAO` (ex.: `'2027'`) e `ATUALIZADO_EM`. Cada lead guarda a versão das regras usada.
+
+## Pontos de atenção
+
+- **Plano grátis do Supabase** pode pausar projetos sem uso por um tempo. Confira as regras atuais do plano e, se ficar parado, é só reativar no painel.
+- **LGPD**: a caixa "Topo receber e-mails" vem **desmarcada** de propósito (consentimento precisa ser ativo). Só envie marketing pra quem tem `aceite_emails = true`. Vale ter uma página de política de privacidade e um link de descadastro nos e-mails.
+- O site avisa "Não sou contadora"; mantenha esse texto.
