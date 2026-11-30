@@ -4,7 +4,7 @@ Você tem 3 arquivos:
 
 | Arquivo | Pra que serve |
 |---|---|
-| `index.html` | O site inteiro (abertura, 8 telas de perguntas (a última de marcar várias), captura, 4 resultados). Não precisa instalar nada. |
+| `index.html` | O site inteiro (abertura, 10 perguntas, captura, 4 resultados). Não precisa instalar nada. |
 | `supabase_setup.sql` | Cria a tabela `leads` no banco, com segurança e as "abas" Investidores / Não investe. |
 | `LEIA-ME.md` | Este guia. |
 
@@ -17,6 +17,8 @@ Você tem 3 arquivos:
    - **anon public key**
 
 > A chave `anon` pode ficar no site: ela só consegue **inserir** leads. Ninguém consegue ler a lista por ela. A chave `service_role` **nunca** vai no site.
+
+**Banco que já existe:** quando o `supabase_setup.sql` mudar, rode o arquivo inteiro de novo **antes** de publicar a versão nova do site. Os leads salvos não são apagados.
 
 ## 2. Ligar o site ao banco
 
@@ -47,16 +49,16 @@ Depois aponte seu domínio (ex.: `precisodeclarar.com.br`) pra lá.
    - **A**: mexeu na bolsa + vendas acima de R$ 40 mil
    - **B**: não mexeu na bolsa + rendimentos "Mais que isso"
    - **C**: mexeu na bolsa, nenhuma regra obriga, mas teve prejuízo
-   - **D**: tudo "Não" (e "Nenhuma dessas" na última)
+   - **D**: tudo "Não"
 4. Dica: o quiz ignora envios em menos de 4 segundos (anti-robô). Se testar rápido demais, o lead não é gravado.
 
 ## 5. Onde ver e exportar os leads (as "abas")
 
 No Supabase, em **Table Editor**, escolha:
 
-- `leads_investidores`: quem mexeu na bolsa ou tem investimento no exterior (aba "Investidores")
+- `leads_investidores`: quem mexeu na bolsa (aba "Investidores")
 - `leads_nao_investe`: o resto (aba "Não investe")
-- `leads_para_email`: quem aceitou receber e-mail e ainda não recebeu nada
+- `leads_para_email`: segmentos A, C e D que aceitaram receber e-mail e ainda não receberam nada (B não recebe)
 
 Cada uma tem o botão **Export → CSV**. A coluna `status` (novo / contatado / convertido / descartado) você edita direto no painel pra acompanhar a conversão.
 
@@ -67,7 +69,7 @@ Esta versão **capta e segmenta**. O envio de e-mail ainda não é automático. 
 - **Manual/rápido**: exporte `leads_para_email` em CSV e importe numa ferramenta de e-mail com plano grátis (Brevo, MailerLite, etc.). Crie uma sequência por segmento (A, C e D, como no seu mapa) e use a coluna `motivos` pra personalizar.
 - **Automático**: ligar o Supabase a um serviço de e-mail via Database Webhook ou Edge Function, disparando o e-mail certo quando entra um lead novo. Dá pra montar depois.
 
-Quando o e-mail estiver saindo, troque `EMAIL_AUTOMATICO: false` para `true` no `CONFIG`. Aí as telas de resultado passam a dizer "foi enviado pro seu e-mail" (enquanto for `false`, dizem "já já te mando", pra não prometer o que ainda não acontece).
+Quando o e-mail estiver saindo, troque `EMAIL_AUTOMATICO: false` para `true` no `CONFIG`. Aí as telas de resultado passam a dizer "foi enviado pro seu e-mail" (enquanto for `false`, dizem "já já te mando", pra não prometer o que ainda não acontece). Nos dois casos, só quem marcou a caixa de e-mails vê essa promessa.
 
 ## 7. Atualizar os valores quando a Receita publicar as regras de 2027
 
