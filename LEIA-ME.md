@@ -4,7 +4,7 @@ Você tem 3 arquivos:
 
 | Arquivo | Pra que serve |
 |---|---|
-| `index.html` | O site inteiro (abertura, 10 perguntas, captura, 4 resultados). Não precisa instalar nada. |
+| `docs/index.html` | O site inteiro (abertura, 10 perguntas, captura, 4 resultados). Não precisa instalar nada. |
 | `supabase_setup.sql` | Cria a tabela `leads` no banco, com segurança e as "abas" Investidores / Não investe. |
 | `LEIA-ME.md` | Este guia. |
 
@@ -22,7 +22,7 @@ Você tem 3 arquivos:
 
 ## 2. Ligar o site ao banco
 
-Abra `index.html`, procure o bloco `CONFIG` no começo do `<script>` e preencha:
+Abra `docs/index.html`, procure o bloco `CONFIG` no começo do `<script>` e preencha:
 
 ```js
 SUPABASE_URL: 'https://abcdxyz.supabase.co',
@@ -33,13 +33,13 @@ Enquanto esses campos estiverem vazios, o site funciona em **modo teste**: o qui
 
 ## 3. Colocar no ar (grátis)
 
-Qualquer uma dessas serve, é só enviar a pasta (ou o `index.html`):
+O site está no **GitHub Pages**: https://bernardop-d.github.io/preciso-declarar-ir/
 
-- **Netlify Drop** (`app.netlify.com/drop`): arrasta a pasta e pronto.
-- **Cloudflare Pages** ou **Vercel**: criar projeto e subir os arquivos.
-- **GitHub Pages**: subir num repositório e ativar Pages.
+Ele publica a pasta `docs/` da branch `main`. Pra atualizar, mude o `docs/index.html`, faça commit e push na `main`; em um ou dois minutos a nova versão entra no ar.
 
-Depois aponte seu domínio (ex.: `precisodeclarar.com.br`) pra lá.
+Se mudar de hospedagem (Netlify, Cloudflare Pages ou Vercel), envie só a pasta `docs/`.
+
+Depois, se quiser, aponte seu domínio (ex.: `precisodeclarar.com.br`) pra lá.
 
 ## 4. Testar de ponta a ponta
 

@@ -1,6 +1,6 @@
 # Preciso declarar o IR?
 
-Quiz gratuito da @leticiainveste: diz se a pessoa é obrigada a declarar o IR em 2027 (sobre 2026) e capta leads no Supabase. Site em arquivo único (`index.html`, sem build), banco em `supabase_setup.sql`, guia em `LEIA-ME.md`.
+Quiz gratuito da @leticiainveste: diz se a pessoa é obrigada a declarar o IR em 2027 (sobre 2026) e capta leads no Supabase. Site em arquivo único (`docs/index.html`, sem build), publicado pelo GitHub Pages a partir de `main`, pasta `/docs`, banco em `supabase_setup.sql`, guia em `LEIA-ME.md`.
 
 ## Regra principal
 
@@ -164,7 +164,7 @@ Cartão colorido no topo com selo "RESULTADO". No celular, as ações ficam no r
 
 ## Exceções ao roteiro
 
-- **Leãozinho** (pedido pelo dono do projeto): aparece no canto do cartão "Vai declarar" (A e B), em amarelo `#FFD84D`. O desenho é o do Oráculo do IR (grana.capital, do dono e do sócio), sem o nome, o logo ou o link do Grana. Fica na função `leao()` do `index.html`, com cópia em `leao.svg`.
+- **Leãozinho** (pedido pelo dono do projeto): aparece no canto do cartão "Vai declarar" (A e B), em amarelo `#FFD84D`. O desenho é o do Oráculo do IR (grana.capital, do dono e do sócio), sem o nome, o logo ou o link do Grana. Fica na função `leao()` do `docs/index.html`, com cópia em `leao.svg`.
 - A promessa de e-mail só aparece para quem marcou a caixa. As telas mostram apenas o caso marcado.
 - Com `EMAIL_AUTOMATICO: false`, os textos dizem "Já já te mando…", porque o envio ainda não existe. Os textos das telas valem quando for `true`.
 - A FAQ explica que e-mail só vai para quem marcar a caixa.
@@ -184,6 +184,8 @@ Ao resolver um item, atualize ou apague a linha correspondente.
 ## Cuidados
 
 - Mantenha o aviso "Não sou contadora".
+- **Push na `main` publica o site** (https://bernardop-d.github.io/preciso-declarar-ir/). Trabalhe em outra branch e só junte quando for para o ar.
+- O repositório é público. Só ponha em `docs/` o que pode aparecer no site.
 - A chave publicável do Supabase pode ficar no site; a `service_role` nunca.
 - Rode `supabase_setup.sql` no Supabase antes de publicar mudanças que dependam do banco.
 - Terminar o quiz com o banco configurado grava um lead real. Para testar, esvazie `SUPABASE_URL` e `SUPABASE_ANON_KEY` numa cópia.
