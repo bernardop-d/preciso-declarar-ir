@@ -531,7 +531,9 @@ function tradHTML(st, sheet) {
 
 function qHTML() {
   const st = stepById(S.cur);
-  const pct = Math.round(st.n / TOTAL * 100);
+  // subperguntas (1a a 1e, 7a) mantêm o número; a barra anda e aparece a parte
+  const grupo = STEPS.filter(s => s.n === st.n), parte = grupo.indexOf(st) + 1;
+  const pct = Math.round((st.n - 1 + parte / grupo.length) / TOTAL * 100);
   const val = S.ans[st.id];
   const isOn = v => val === v;
   const opts = st.opts.map(o => `<button class="opt ${isOn(o.v) ? 'on' : ''}" role="radio" aria-checked="${isOn(o.v)}" data-a="pick" data-v="${o.v}">
@@ -540,7 +542,7 @@ function qHTML() {
   const lastId = st.id === LAST_STEP_ID;
   return `<div class="quiz perg">
     <div class="qgrid"><div>
-      <div class="prog"><div class="bar"><i style="width:${pct}%"></i></div><b>${st.n} de ${TOTAL}</b></div>
+      <div class="prog"><div class="bar"><i style="width:${pct}%"></i></div><b>${st.n} de ${TOTAL}${parte > 1 ? ` · parte ${parte} de ${grupo.length}` : ''}</b></div>
       <h2 class="q-title">${st.id === LAST_STEP_ID ? 'Última: ' : ''}${st.title}</h2>
       ${st.hint ? `<p class="hint">${st.hint}</p>` : '<div style="height:8px"></div>'}
       <div class="opts ${st.two ? 'two' : ''}" role="radiogroup">${opts}</div>

@@ -83,7 +83,7 @@ Duas colunas.
   - "O que você tem" / "bens, imóveis, patrimônio"
 
 ### Pergunta (modelo)
-- Barra de progresso azul com "n de 10". As subperguntas mantêm o número da principal (vendas na bolsa é "1 de 10").
+- Barra de progresso azul com "n de 10". As subperguntas mantêm o número da principal e mostram a parte (vendas na bolsa é "1 de 10 · parte 2 de 6"); a barra avança a cada tela (pedido do dono do projeto em 30/11/2026, para não parecer travado).
 - Opções: ícone, título, subtítulo e marcador à direita. Selecionada: borda azul e fundo azul claro.
 - Celular: botões fixos embaixo, "Voltar" (bege) e "Próxima →" (azul).
 - Computador: conteúdo mais estreito que o cabeçalho; barra de progresso só sobre a coluna da pergunta; "Traduz aí" em cartão fixo à direita.
