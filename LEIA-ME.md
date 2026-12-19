@@ -85,7 +85,7 @@ Troque também `REGRAS_VERSAO` (ex.: `'2027'`) e `ATUALIZADO_EM`. Cada lead guar
 
 ## 8. Resumo diário dos leads por e-mail (Gmail) · ~10 min
 
-O arquivo `relatorio_leads.gs` manda todo dia, às 8h, um e-mail com os leads que entraram desde o último envio. O e-mail traz a contagem por segmento (A, B, C e D), uma tabela separada em **Investidores** e **Não investe** e a planilha em CSV anexa. Em dia sem lead novo, nada é enviado.
+O arquivo `relatorio_leads.gs` manda todo dia, às 8h, um e-mail com os leads que entraram desde o último envio. O e-mail traz a contagem por segmento (A, B, C e D), uma tabela separada em **Investidores** e **Não investe** e a planilha em CSV anexa. Em dia sem lead novo, o e-mail sai do mesmo jeito, avisando "Nenhum lead novo" (para desligar, troque `MANDA_SEM_LEADS` para `false`).
 
 1. Entre em **script.google.com** com a conta Google que vai enviar e clique em **Novo projeto**. Dê um nome, por exemplo "Leads quiz IR".
 2. Apague o que vier no editor, cole o conteúdo de `relatorio_leads.gs` e preencha `EMAIL_CHEFE` no começo do arquivo com o e-mail da chefe. Para mandar para mais de uma pessoa, separe os e-mails com vírgula. Salve.

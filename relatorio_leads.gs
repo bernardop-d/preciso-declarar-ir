@@ -14,7 +14,7 @@ const RELATORIO = {
   TABELA: 'leads',
   HORA: 8,                             // hora do envio, horário de Brasília
   FUSO: 'America/Sao_Paulo',
-  MANDA_SEM_LEADS: false               // true = manda e-mail mesmo em dia sem lead
+  MANDA_SEM_LEADS: true                // false = não manda nada em dia sem lead
 };
 
 const SEGMENTOS = {
