@@ -1,6 +1,6 @@
 # Preciso declarar o IR?
 
-Quiz gratuito da @leticiainveste: diz se a pessoa é obrigada a declarar o IR em 2027 (sobre 2026) e capta leads no Supabase. Site em arquivo único (`docs/index.html`, sem build), publicado pelo GitHub Pages a partir de `main`, pasta `/docs`, banco em `supabase_setup.sql`, guia em `LEIA-ME.md`.
+Quiz gratuito da @leticiainveste: diz se a pessoa é obrigada a declarar o IR em 2027 (sobre 2026) e capta leads no Supabase. Site em arquivo único (`docs/index.html`, sem build), publicado pelo GitHub Pages a partir de `main`, pasta `/docs`, banco em `supabase_setup.sql`, resumo diário de leads em `relatorio_leads.gs`, guia em `LEIA-ME.md`.
 
 ## Regra principal
 
@@ -180,6 +180,16 @@ Cartão colorido no topo com selo "RESULTADO". No celular, as ações ficam no r
 - Regras de 2027: a Receita ainda não publicou.
 
 Ao resolver um item, atualize ou apague a linha correspondente.
+
+## Resumo diário de leads (18/12/2026)
+
+E-mail interno para a chefe com os leads do quiz. Não é o e-mail para quem respondeu (A, C e D), que continua pendente.
+
+- Código em `relatorio_leads.gs`. Roda no Google Apps Script, projeto "Leads quiz IR", na conta Google do dono do projeto. Passo a passo na seção 8 do `LEIA-ME.md`.
+- Sai todo dia às 8h (Brasília), com os leads que entraram desde o último envio: contagem por segmento, tabela separada em Investidores e Não investe, e CSV anexo. Em dia sem lead, sai do mesmo jeito avisando "Nenhum lead novo" (`MANDA_SEM_LEADS: true`).
+- A cópia do repositório deixa `EMAIL_CHEFE` vazio de propósito: o destinatário só fica na cópia do Apps Script. Mudanças no script precisam ser feitas nos dois lugares.
+- A chave secreta do Supabase fica só nas Propriedades do script (`SUPABASE_SECRET_KEY`), nunca no repositório.
+- O plano grátis do Supabase pausa o projeto após 7 dias sem atividade, e pausado o site não grava leads (aconteceu em 12/2026). A consulta diária do resumo serve também para manter o projeto ativo. Se o resumo falhar com erro de DNS ou 5xx, confira primeiro se o projeto pausou.
 
 ## Cuidados
 
