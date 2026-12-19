@@ -1,11 +1,12 @@
 # Preciso declarar o IR? | como colocar no ar com banco de leads grátis
 
-Você tem 3 arquivos:
+Você tem 4 arquivos:
 
 | Arquivo | Pra que serve |
 |---|---|
 | `docs/index.html` | O site inteiro (abertura, 10 perguntas, captura, 4 resultados). Não precisa instalar nada. |
 | `supabase_setup.sql` | Cria a tabela `leads` no banco, com segurança e as "abas" Investidores / Não investe. |
+| `relatorio_leads.gs` | Manda o resumo diário dos leads por e-mail (Google Apps Script). Veja a seção 8. |
 | `LEIA-ME.md` | Este guia. |
 
 ## 1. Criar o banco (Supabase, grátis) · ~5 min
@@ -81,6 +82,23 @@ CORTES: { vendasBolsa: 40000, acoesMes: 20000, rendimentosTributaveis: 35584,
 ```
 
 Troque também `REGRAS_VERSAO` (ex.: `'2027'`) e `ATUALIZADO_EM`. Cada lead guarda a versão das regras usada.
+
+## 8. Resumo diário dos leads por e-mail (Gmail) · ~10 min
+
+O arquivo `relatorio_leads.gs` manda todo dia, às 8h, um e-mail com os leads que entraram desde o último envio. O e-mail traz a contagem por segmento (A, B, C e D), uma tabela separada em **Investidores** e **Não investe** e a planilha em CSV anexa. Em dia sem lead novo, nada é enviado.
+
+1. Entre em **script.google.com** com a conta Google que vai enviar e clique em **Novo projeto**. Dê um nome, por exemplo "Leads quiz IR".
+2. Apague o que vier no editor, cole o conteúdo de `relatorio_leads.gs` e preencha `EMAIL_CHEFE` no começo do arquivo com o e-mail da chefe. Para mandar para mais de uma pessoa, separe os e-mails com vírgula. Salve.
+3. No Supabase, vá em **Project Settings → API Keys** e copie a **secret key** (`sb_secret_...`). Se o projeto for antigo, a chave se chama `service_role`.
+4. No Apps Script, abra **Configurações do projeto** (a engrenagem). Em **Propriedades do script**, clique em **Adicionar propriedade**, com nome `SUPABASE_SECRET_KEY` e, como valor, a chave copiada. Salve.
+5. Volte ao **Editor**, escolha a função `testar` no menu de cima e clique em **Executar**. Na primeira vez, o Google pede autorização: clique em **Revisar permissões**, escolha a sua conta, depois **Avançado → Acessar (não seguro)** e **Permitir**. É o aviso padrão para scripts pessoais. Você recebe no **seu** e-mail um teste com os leads dos últimos 7 dias.
+6. Se o teste estiver certo, escolha a função `instalarGatilho` e clique em **Executar**. Pronto: o resumo passa a ir para a chefe todo dia às 8h.
+
+> A chave secreta lê e altera todos os leads. Ela fica só nas Propriedades do script, na sua conta Google. **Nunca** cole a chave no `relatorio_leads.gs` do repositório (ele é público) nem no site.
+
+- Para mudar o horário, troque `HORA` e rode `instalarGatilho` de novo.
+- Se der erro (banco pausado, chave errada), o Google manda um aviso de falha para o dono do script. O resumo seguinte inclui os leads que ficaram para trás.
+- O Gmail gratuito envia até 100 e-mails por dia por script. Para um resumo diário, sobra.
 
 ## Pontos de atenção
 
