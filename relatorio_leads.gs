@@ -12,7 +12,7 @@ const RELATORIO = {
   EMAIL_CHEFE: '',                     // quem recebe o resumo (separe vários com vírgula)
   SUPABASE_URL: 'https://aoiuxtsrhscnmrqxkdlx.supabase.co',
   TABELA: 'leads',
-  HORA: 8,                             // hora do envio, horário de Brasília
+  HORA: 2,                             // hora do envio, horário de Brasília
   FUSO: 'America/Sao_Paulo',
   MANDA_SEM_LEADS: true                // false = não manda nada em dia sem lead
 };
