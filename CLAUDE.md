@@ -51,7 +51,7 @@ Os valores de corte são os da declaração de 2026 e precisam ficar **editávei
 
 - Cores: fundo `#FAF8F5`, tinta `#17130F`, cinza `#6B625A`, azul `#2B4BDB`, amarelo `#FFD84D`, laranja `#FF6B3D`, vinho `#8C1F2E`.
 - Fontes: **Outfit** (títulos, extrabold) e **Montserrat** (texto).
-- **Logo: o leão** (troca pedida pelo dono do projeto em 29/11/2026; o sol com "?" saiu). No cabeçalho e na captura, leão escuro num círculo amarelo (`logo()`). Nas aberturas e no cartão "Vai declarar", leão amarelo sem círculo (`leao()`), inteiro, no canto superior direito. Onde as telas abaixo falam em sol, vale o leão.
+- **Logo: o leão** (troca pedida pelo dono do projeto em 29/11/2026; o sol com "?" saiu). **Desde 01/01/2027 o leão é o mascote da Lê, de óculos e mão no queixo (`docs/leao.png`, pedido do dono do projeto)**, o mesmo em todo lugar, sem círculo: cabeçalho e captura (`logo()`); aberturas e cartão "Vai declarar", no canto superior direito (`leao()`). Onde as telas abaixo falam em sol, vale o leão.
 - **Cantos e sombras** (aprovado pelo dono do projeto em 29/11/2026): cantos discretos (10 px em opções, caixas e campos; 14 px nos cartões grandes), borda fina e sem sombra. Pílula só nos botões azuis principais; "Voltar", "Entendi" e "@leticiainveste" têm 10 px.
 - **Sem selos em pílula nem maiúsculas** (29/11/2026): "IR 2027 · seu 2026", "Resultado", "Traduz aí", "Exemplo" e "Eu vou te perguntar sobre" são texto simples. "Pegadinha" e "Mas ó" usam marca-texto. Onde as telas abaixo falam em selo, vale isto.
 - **"Quem precisa declarar"** (29/11/2026): lista com linhas, sem cartões, com os valores no marca-texto. No computador, regra à esquerda e detalhe à direita.
@@ -164,7 +164,7 @@ Cartão colorido no topo com selo "RESULTADO". No celular, as ações ficam no r
 
 ## Exceções ao roteiro
 
-- **Leãozinho** (pedido pelo dono do projeto): aparece no canto do cartão "Vai declarar" (A e B), em amarelo `#FFD84D`. O desenho é o do Oráculo do IR (grana.capital, do dono e do sócio), sem o nome, o logo ou o link do Grana. Fica na função `leao()` do `docs/index.html`, com cópia em `leao.svg`.
+- **Leãozinho** (pedido pelo dono do projeto): aparece no canto do cartão "Vai declarar" (A e B). É o mascote da Lê (`docs/leao.png`), a partir de 01/01/2027; o desenho antigo (do Oráculo do IR) saiu do projeto.
 - A promessa de e-mail só aparece para quem marcou a caixa. As telas mostram apenas o caso marcado.
 - Com `EMAIL_AUTOMATICO: false`, os textos dizem "Já já te mando…", porque o envio ainda não existe. Os textos das telas valem quando for `true`.
 - A FAQ explica que e-mail só vai para quem marcar a caixa.
